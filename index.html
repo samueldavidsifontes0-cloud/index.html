@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Galaxia</title>
+<style>
+/* Fondo estilo galaxia */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #000428, #004e92);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Logo */
+h1 {
+    margin-top: 50px;
+    font-size: 60px;
+    color: #ff6f61;
+}
+
+/* Barra de búsqueda */
+#search-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    width: 80%;
+    max-width: 600px;
+}
+
+#search-container input {
+    flex: 1;
+    padding: 12px 15px;
+    font-size: 18px;
+    border-radius: 30px 0 0 30px;
+    border: none;
+}
+
+#search-container button {
+    padding: 12px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 0 30px 30px 0;
+    background-color: #61dafb;
+    color: #000;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#search-container button:hover {
+    background-color: #21a1f1;
+}
+
+/* Iframe para mostrar páginas externas o resultados internos */
+#iframe-container {
+    margin-top: 40px;
+    width: 90%;
+    max-width: 1000px;
+    height: 70vh;
+    border: 2px solid #61dafb;
+    border-radius: 10px;
+    background-color: black;
+}
+</style>
+</head>
+<body>
+
+<h1>Galaxia</h1>
+
+<div id="search-container">
+    <input type="text" id="query" placeholder="Escribe una URL o algo para buscar">
+    <button onclick="buscar()">Ir</button>
+</div>
+
+<iframe id="iframe-container" srcdoc="<p style='color:white;text-align:center;margin-top:20px;'>Bienvenido a Galaxia</p>"></iframe>
+
+<script>
+// Datos internos para resultados ficticios
+const datos = [
+    { titulo: "Galaxia Oficial", descripcion: "Bienvenido a Galaxia, tu buscador propio." },
+    { titulo: "Estrellas y Planetas", descripcion: "Aprende sobre estrellas, planetas y todo el universo." },
+    { titulo: "Tecnología Espacial", descripcion: "Noticias sobre exploración espacial y ciencia." }
+];
+
+function buscar() {
+    const input = document.getElementById("query").value.trim();
+    const iframe = document.getElementById("iframe-container");
+
+    if (!input) return;
+
+    // Si es una URL (empieza con http), abrir página externa en el iframe
+    if (input.startsWith("http")) {
+        iframe.src = input;
+    } else {
+        // Si no es URL, mostrar resultados internos dentro del iframe
+        let contenido = "<h2 style='text-align:center;color:#61dafb'>Resultados para '" + input + "'</h2>";
+        const filtrados = datos.filter(item => item.titulo.toLowerCase().includes(input.toLowerCase()) || item.descripcion.toLowerCase().includes(input.toLowerCase()));
+        if (filtrados.length === 0) {
+            contenido += "<p style='text-align:center;color:white'>No se encontraron resultados.</p>";
+        } else {
+            filtrados.forEach(item => {
+                contenido += `<div style="background:#111;margin:10px;padding:10px;border-radius:5px;">
+                                <h3 style="color:#61dafb">${item.titulo}</h3>
+                                <p style="color:white">${item.descripcion}</p>
+                              </div>`;
+            });
+        }
+        iframe.srcdoc = contenido;
+    }
+}
+</script>
+
+</body>
+</html>
